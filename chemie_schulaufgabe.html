@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemie Schulaufgabe 03.07 🎯</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#1F8A5B;
+  --pink-light:#E6F5EE;
+  --pink-mid:#A9DBC4;
+  --green:#1D9E75;
+  --green-light:#E8F7F2;
+  --amber:#C97A1A;
+  --amber-light:#FDF3E3;
+  --red-light:#FCEAEA;
+  --red:#B83030;
+  --blue-light:#E8F1FB;
+  --blue:#1A5FAD;
+  --bg:#FAF9F7;
+  --card:#FFFFFF;
+  --border:rgba(0,0,0,0.09);
+  --text:#1A1A1A;
+  --muted:#666;
+  --r:14px;
+  --r-sm:9px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh}
+
+.header{background:var(--pink);color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.header h1{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.header p{font-size:12px;opacity:.85;margin-top:2px}
+.badge-days{background:white;color:var(--pink);font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px}
+
+.tabs{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:61px;z-index:90;display:flex}
+.tab{flex:1;padding:12px 4px;font-size:13px;font-weight:500;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s}
+.tab.active{color:var(--pink);border-bottom-color:var(--pink)}
+
+.section{display:none;max-width:520px;margin:0 auto;padding:14px 14px 40px}
+.section.active{display:block}
+
+.info-box{background:var(--pink-light);border-radius:var(--r-sm);padding:10px 13px;font-size:13px;color:#155F43;margin-bottom:14px;line-height:1.5}
+
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:9px}
+.day-header{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.day-title{font-size:13px;font-weight:600}
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;flex-shrink:0}
+.b-red{background:var(--red-light);color:var(--red)}
+.b-amber{background:var(--amber-light);color:var(--amber)}
+.b-blue{background:var(--blue-light);color:var(--blue)}
+.b-green{background:var(--green-light);color:#1A7A58}
+.task-list{list-style:none}
+.task-list li{font-size:12.5px;color:var(--muted);padding:3px 0 3px 14px;position:relative;line-height:1.4}
+.task-list li::before{content:"›";position:absolute;left:0;color:var(--pink-mid)}
+.pause-line{font-size:11px;color:var(--muted);text-align:center;padding:6px 0 2px;border-top:1px dashed var(--border);margin-top:7px}
+
+.gram-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:9px}
+.gram-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.gram-title{font-size:13px;font-weight:600}
+.stars{font-size:12px}
+.gram-rule{font-size:12.5px;color:var(--muted);margin-bottom:5px;line-height:1.5}
+.gram-rule strong{color:var(--text)}
+.gram-ex{display:block;font-size:12px;color:#0C5A3A;background:var(--green-light);padding:6px 10px;border-radius:var(--r-sm);margin-bottom:5px;font-style:italic;line-height:1.4}
+.warn{display:block;font-size:12px;color:var(--red);background:var(--red-light);padding:6px 10px;border-radius:var(--r-sm);margin-bottom:5px;line-height:1.4}
+code{background:#F0EEE8;padding:2px 6px;border-radius:4px;font-size:11px;color:#444}
+table.epa{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0}
+table.epa th,table.epa td{border:1px solid var(--border);padding:4px 6px;text-align:left}
+table.epa th{background:var(--pink-light);color:#155F43}
+
+.voc-section-title{font-size:13px;font-weight:600;margin:16px 0 9px}
+.voc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+.voc-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px}
+.voc-en{font-size:12.5px;font-weight:600}
+.voc-de{font-size:11px;color:var(--muted);margin-top:1px}
+
+.quiz-topbar{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.quiz-bar-wrap{height:5px;background:#eee;border-radius:3px;margin-bottom:13px}
+.quiz-bar-fill{height:100%;background:var(--pink);border-radius:3px;transition:width .3s}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px}
+.q-type{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.q-text{font-size:14px;font-weight:600;margin-bottom:13px;line-height:1.5}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{padding:11px 13px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:13px;color:var(--text);cursor:pointer;background:var(--card);text-align:left;transition:all .12s;line-height:1.4}
+.q-opt:hover:not(:disabled){background:var(--bg);border-color:#bbb}
+.q-opt.correct{background:var(--green-light);border-color:var(--green);color:#0C5A3A;font-weight:500}
+.q-opt.wrong{background:var(--red-light);border-color:var(--red);color:var(--red)}
+.q-opt.show-ok{background:var(--green-light);border-color:var(--green);color:#0C5A3A}
+.fb{font-size:12.5px;margin-top:9px;padding:8px 11px;border-radius:var(--r-sm);line-height:1.5}
+.fb-ok{background:var(--green-light);color:#0C5A3A}
+.fb-err{background:var(--red-light);color:var(--red)}
+.btn-next{width:100%;margin-top:10px;padding:11px;font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card);cursor:pointer;color:var(--text);transition:background .12s}
+.btn-next:hover{background:var(--bg)}
+.result-box{text-align:center;padding:28px 14px}
+.result-emoji{font-size:52px;margin-bottom:10px}
+.result-score{font-size:30px;font-weight:700;color:var(--pink);margin-bottom:6px}
+.result-msg{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.btn-restart{padding:11px 28px;font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card);cursor:pointer;color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>🧪 Chemie Schulaufgabe</h1>
+      <p>NTG · Klasse 9 · Gymnasium Bayern</p>
+    </div>
+    <div class="badge-days" id="days-badge">? Tage</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('plan',this)">📅 Lernplan</button>
+  <button class="tab" onclick="showTab('summary',this)">📖 Wissen</button>
+  <button class="tab" onclick="showTab('voc',this)">🔤 Begriffe</button>
+  <button class="tab" onclick="showTab('quiz',this)">🎯 Quiz</button>
+</div>
+
+<!-- ===== LERNPLAN ===== -->
+<div id="tab-plan" class="section active">
+  <div class="info-box">⚡ Prüfung am <strong>03.07.2026</strong> — täglich 60–90 Min am Tablet. Blöcke 25 Min, dann 5 Min Pause. Effizient statt perfekt! 💪</div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Fr 19.6</span><span class="day-title">🔥 Valenzstrichformeln (Basis)</span></div>
+    <ul class="task-list">
+      <li>Wissen-Tab: Karte „Valenzstrichformel" lesen</li>
+      <li>Oktettregel + bindende/freie Paare verstehen</li>
+      <li>3 Moleküle zeichnen: H₂O, CO₂, NH₃</li>
+      <li>Quiz-Tab: erste 5 Fragen (Lewis)</li>
+    </ul>
+    <div class="pause-line">☕ nach 25 Min → 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Sa 20.6</span><span class="day-title">🔥 Doppel-/Dreifach + Formeln</span></div>
+    <ul class="task-list">
+      <li>Mehrfachbindungen in Lewis-Formeln üben</li>
+      <li>Wissen-Tab: „Formeldarstellungen"</li>
+      <li>Umwandeln: Skelett ↔ Halbstruktur ↔ Valenzstrich</li>
+      <li>Wiederholung: Lewis von gestern</li>
+    </ul>
+    <div class="pause-line">☕ 2× Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">So 21.6</span><span class="day-title">🔥 EPA-Modell (räuml. Bau)</span></div>
+    <ul class="task-list">
+      <li>Wissen-Tab: EPA-Tabelle auswendig (Form + Winkel)</li>
+      <li>4 Moleküle: Form + Bindungswinkel bestimmen</li>
+      <li>Quiz-Tab: EPA-Fragen</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-amber">Mo 22.6</span><span class="day-title">📝 EPA festigen</span></div>
+    <ul class="task-list">
+      <li>EPA an schwierigen Beispielen üben (SO₂, BF₃)</li>
+      <li>Wiederholung: Lewis + EPA gemischt</li>
+      <li>Begriffe-Tab: erste 10 Karten</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Di 23.6</span><span class="day-title">🔥 Mesomerie + Formalladung</span></div>
+    <ul class="task-list">
+      <li>Wissen-Tab: „Mesomerie & Formalladung"</li>
+      <li>Nitrat NO₃⁻ und Carbonat CO₃²⁻ zeichnen</li>
+      <li>Formalladung berechnen üben</li>
+      <li>Quiz-Tab: Mesomerie-Fragen</li>
+    </ul>
+    <div class="pause-line">☕ 2× Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-amber">Mi 24.6</span><span class="day-title">📝 Molekül-Ionen + Begriffe</span></div>
+    <ul class="task-list">
+      <li>Begriffe-Tab: Molekül-Ionen lernen (Nitrat, Sulfat…)</li>
+      <li>Wiederholung: Mesomerie von gestern</li>
+      <li>Formalladung an 3 Ionen rechnen</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Do 25.6</span><span class="day-title">🔥 Alkane (Nomenklatur)</span></div>
+    <ul class="task-list">
+      <li>Wissen-Tab: „Kohlenwasserstoffe – Nomenklatur"</li>
+      <li>Stämme Meth–Dec auswendig</li>
+      <li>6× Name ↔ Strukturformel umwandeln</li>
+      <li>Quiz-Tab: KW-Fragen</li>
+    </ul>
+    <div class="pause-line">☕ 2× Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-amber">Fr 26.6</span><span class="day-title">📝 Alkane: Isomerie + Cyclo</span></div>
+    <ul class="task-list">
+      <li>Wissen-Tab: „Isomerie"</li>
+      <li>Konstitutionsisomere zu C₅H₁₂ finden</li>
+      <li>Cycloalkane (Ringe) anschauen</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Sa 27.6</span><span class="day-title">🔥 Alkene + E/Z-Isomerie</span></div>
+    <ul class="task-list">
+      <li>Funktionelle Gruppe C=C, Nomenklatur (-en)</li>
+      <li>E/Z bestimmen üben</li>
+      <li>Wiederholung: Alkane</li>
+      <li>Quiz-Tab: gemischt</li>
+    </ul>
+    <div class="pause-line">☕ 2× Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-amber">So 28.6</span><span class="day-title">📝 Alkine + Nachweis</span></div>
+    <ul class="task-list">
+      <li>Alkine (C≡C, -in) verstehen</li>
+      <li>Wissen-Tab: „Nachweis Mehrfachbindung"</li>
+      <li>Bromwasser-Probe erklären können</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-blue">Mo 29.6</span><span class="day-title">🔬 Orbital + H₂-Energie</span></div>
+    <ul class="task-list">
+      <li>Wissen-Tab: „Orbital & H₂-Modell"</li>
+      <li>Energiediagramm H₂ beschriften</li>
+      <li>Wiederholung: alle Kohlenwasserstoffe</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-blue">Di 30.6</span><span class="day-title">🔬 Verbrennung + Energie + Mix</span></div>
+    <ul class="task-list">
+      <li>Vollständige/unvollständige Verbrennung</li>
+      <li>exotherm/endotherm wiederholen</li>
+      <li>Quiz-Tab: komplett durchspielen</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-blue">Mi 1.7</span><span class="day-title">🧾 Mini-Schulaufgabe (Test)</span></div>
+    <ul class="task-list">
+      <li>Wie in der Prüfung: ohne Hilfe rechnen</li>
+      <li>Quiz-Tab komplett, Ziel über 80%</li>
+      <li>Fehler markieren für morgen</li>
+    </ul>
+    <div class="pause-line">☕ 10 Min Pause in der Mitte</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-green">Do 2.7</span><span class="day-title">😴 Leichter Tag + Spickzettel</span></div>
+    <ul class="task-list">
+      <li>Nur Wissen- und Begriffe-Tab durchlesen</li>
+      <li>Schwache Stellen kurz anschauen — kein neues Thema!</li>
+      <li>Früh schlafen — sehr wichtig!</li>
+    </ul>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Fr 3.7 🎯</span><span class="day-title">✅ Prüfungstag!</span></div>
+    <ul class="task-list">
+      <li>Gut frühstücken, keine Panik</li>
+      <li>Erst ALLE Aufgaben lesen, dann starten</li>
+      <li>Lewis-Formel? → freie Elektronenpaare nicht vergessen!</li>
+      <li>Du schaffst das! 💪</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== WISSEN ===== -->
+<div id="tab-summary" class="section">
+  <div class="info-box">⭐⭐⭐ = kommt fast sicher in der Prüfung!</div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Valenzstrichformel (Lewis)</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule">Jedes Atom will <strong>8 Außenelektronen</strong> (H nur 2) → Oktettregel.</div>
+    <div class="gram-rule">Strich <strong>zwischen</strong> Atomen = bindendes Paar · Strich <strong>am</strong> Atom = freies Paar.</div>
+    <div class="gram-rule">Reicht ein Paar nicht → <code>Doppel-</code> oder <code>Dreifachbindung</code>.</div>
+    <span class="gram-ex">H₂O: O hat 2 Bindungen + 2 freie Paare = 8 Elektronen ✔</span>
+    <span class="warn">⚠️ Häufigster Fehler: freie Elektronenpaare vergessen!</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">EPA-Modell (räumlicher Bau)</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule">Elektronenpaare stoßen sich ab → maximaler Abstand. <strong>Freie Paare zählen mit!</strong> Mehrfachbindung = 1 Bereich.</div>
+    <table class="epa">
+      <tr><th>Bind.+frei</th><th>Form</th><th>Winkel</th><th>Bsp.</th></tr>
+      <tr><td>2 + 0</td><td>linear</td><td>180°</td><td>CO₂</td></tr>
+      <tr><td>3 + 0</td><td>trigonal-planar</td><td>120°</td><td>BF₃</td></tr>
+      <tr><td>4 + 0</td><td>tetraedrisch</td><td>109,5°</td><td>CH₄</td></tr>
+      <tr><td>3 + 1</td><td>Pyramide</td><td>~107°</td><td>NH₃</td></tr>
+      <tr><td>2 + 2</td><td>gewinkelt</td><td>~104,5°</td><td>H₂O</td></tr>
+    </table>
+    <span class="warn">⚠️ Mehr freie Paare → kleinerer Winkel (104,5 &lt; 107 &lt; 109,5).</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Mesomerie &amp; Formalladung</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule">Mehrere <strong>gleichwertige</strong> Lewis-Formeln möglich → echtes Teilchen ist der <strong>Zwischenzustand</strong>. Pfeil: <code>↔</code></div>
+    <div class="gram-rule">Folge: alle Bindungen gleich lang, Ladung verteilt (delokalisiert).</div>
+    <div class="gram-rule">Formalladung = Außenelektronen(frei) − freie e⁻ − ½ bindende e⁻</div>
+    <span class="gram-ex">Beispiele: Nitrat NO₃⁻, Carbonat CO₃²⁻, Sulfat SO₄²⁻</span>
+    <span class="warn">⚠️ Mesomerie-Pfeil ↔ NICHT mit Gleichgewichtspfeil ⇌ verwechseln!</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Kohlenwasserstoffe – Nomenklatur</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule"><strong>Alkane</strong> (-an): nur Einfachbindungen · <code>CₙH₂ₙ₊₂</code></div>
+    <div class="gram-rule"><strong>Alkene</strong> (-en): C=C · <code>CₙH₂ₙ</code></div>
+    <div class="gram-rule"><strong>Alkine</strong> (-in): C≡C · <code>CₙH₂ₙ₋₂</code></div>
+    <div class="gram-rule">Stämme: Meth(1) Eth(2) Prop(3) But(4) Pent(5) Hex(6) Hept(7) Oct(8) Non(9) Dec(10)</div>
+    <span class="gram-ex">Regeln: längste C-Kette = Stamm · kleinste Zahlen vergeben · Reste alphabetisch · di/tri für mehrere</span>
+    <span class="warn">⚠️ Kohlenstoff hat IMMER 4 Bindungen — H-Zahl danach prüfen!</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Isomerie</span><span class="stars">⭐⭐</span></div>
+    <div class="gram-rule"><strong>Konstitution:</strong> gleiche Summenformel, andere Verknüpfung</div>
+    <div class="gram-rule"><strong>Stereo (E/Z):</strong> nur bei C=C — Doppelbindung nicht drehbar</div>
+    <div class="gram-rule"><strong>Konformation:</strong> Drehung um Einfachbindung (gestaffelt/ekliptisch)</div>
+    <span class="gram-ex">Butan ↔ 2-Methylpropan = Konstitutionsisomere (beide C₄H₁₀)</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Nachweis Mehrfachbindung</span><span class="stars">⭐⭐</span></div>
+    <div class="gram-rule"><strong>Bromwasser</strong> (braun-orange): Alken/Alkin <strong>entfärben</strong> es (Addition).</div>
+    <div class="gram-rule"><strong>Baeyer-Probe</strong> (KMnO₄, violett): entfärbt sich bei Mehrfachbindung.</div>
+    <span class="gram-ex">Merksatz: „Farbe weg = Doppelbindung da."</span>
+    <span class="warn">⚠️ Alkane entfärben Bromwasser NICHT (ohne Licht).</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Bindungstypen [GW]</span><span class="stars">⭐⭐</span></div>
+    <div class="gram-rule"><strong>Ionenbindung:</strong> Metall + Nichtmetall, Elektronenübergang, Ionengitter</div>
+    <div class="gram-rule"><strong>Metallbindung:</strong> Atomrümpfe + Elektronengas → leitfähig &amp; verformbar</div>
+    <div class="gram-rule"><strong>Elektronenpaarbindung:</strong> Nichtmetalle, gemeinsame Paare, Moleküle</div>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Verbrennung &amp; Energie [GW]</span><span class="stars">⭐⭐</span></div>
+    <div class="gram-rule"><strong>Vollständig</strong> (genug O₂): → CO₂ + H₂O</div>
+    <div class="gram-rule"><strong>Unvollständig</strong> (O₂-Mangel): → CO + C (Ruß) + H₂O</div>
+    <div class="gram-rule"><strong>exotherm</strong> = Energie frei · <strong>endotherm</strong> = Energie nötig</div>
+    <span class="gram-ex">Verbrennung von Kohlenwasserstoffen ist immer exotherm.</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Orbital &amp; H₂-Modell</span><span class="stars">⭐</span></div>
+    <div class="gram-rule">Orbital = Raum mit hoher <strong>Aufenthaltswahrscheinlichkeit</strong> der Elektronen. s = Kugel, p = Hantel.</div>
+    <div class="gram-rule">Bindung: zwei Atomorbitale <strong>überlappen</strong> → Molekülorbital.</div>
+    <div class="gram-rule">H₂: Atome nähern sich → Energie sinkt bis Minimum (Bindungslänge). Freigesetzt = <strong>Bindungsenergie</strong>.</div>
+    <span class="gram-ex">Dissoziationsenergie = gleiche Energie, um die Bindung wieder zu spalten.</span>
+  </div>
+</div>
+
+<!-- ===== BEGRIFFE ===== -->
+<div id="tab-voc" class="section">
+  <div class="info-box">Tippe auf eine Karte, um die Erklärung zu sehen. 👆</div>
+
+  <div class="voc-section-title">🔑 Wichtigste Begriffe</div>
+  <div class="voc-grid" id="voc-basic"></div>
+
+  <div class="voc-section-title">⚛️ Molekül-Ionen &amp; Formeln</div>
+  <div class="voc-grid" id="voc-ions"></div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="tab-quiz" class="section">
+  <div class="quiz-topbar">
+    <span id="q-counter">Frage 1 / 26</span>
+    <span id="q-score">✓ 0 &nbsp; ✗ 0</span>
+  </div>
+  <div class="quiz-bar-wrap"><div class="quiz-bar-fill" id="q-fill" style="width:0%"></div></div>
+  <div id="quiz-area"></div>
+</div>
+
+<script>
+// Tage bis zur Prüfung
+const exam = new Date('2026-07-03');
+const today = new Date();
+const diff = Math.max(0, Math.ceil((exam - today) / (1000*60*60*24)));
+document.getElementById('days-badge').textContent = diff + (diff===1?' Tag':' Tage');
+
+// Tabs
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Begriffe (Flip)
+const basicVoc = [
+  ['Oktettregel','Atome streben 8 Außenelektronen an (H: 2)'],
+  ['Valenzelektronen','Außenelektronen, bestimmen das Bindeverhalten'],
+  ['bindendes Paar','Elektronenpaar zwischen zwei Atomen (Bindung)'],
+  ['freies Paar','Elektronenpaar nur an einem Atom'],
+  ['Elektronenpaarbindung','Bindung durch gemeinsame Elektronenpaare (Moleküle)'],
+  ['Ionenbindung','Elektronenübergang Metall→Nichtmetall, Ionengitter'],
+  ['Metallbindung','Atomrümpfe + frei bewegliches Elektronengas'],
+  ['EPA-Modell','Elektronenpaare stoßen sich ab → max. Abstand'],
+  ['tetraedrisch','4 Bindungspartner, Winkel 109,5° (z.B. CH₄)'],
+  ['Mesomerie','mehrere gleichwertige Grenzformeln, echtes = Zwischenzustand'],
+  ['Grenzformel','eine der mehreren mesomeren Lewis-Formeln'],
+  ['Formalladung','Außen-e⁻ − freie e⁻ − ½ bindende e⁻'],
+  ['gesättigt','nur Einfachbindungen (Alkane)'],
+  ['ungesättigt','enthält Doppel- oder Dreifachbindung'],
+  ['homologe Reihe','Reihe mit immer einem CH₂ mehr'],
+  ['funktionelle Gruppe','Stelle, die die Stoffklasse bestimmt (z.B. C=C)'],
+  ['Konstitutionsisomere','gleiche Summenformel, andere Verknüpfung'],
+  ['E/Z-Isomerie','Stereoisomerie an nicht drehbarer C=C-Bindung'],
+  ['Konformation','verschiedene Stellungen durch Drehung um Einfachbindung'],
+  ['exotherm','Reaktion gibt Energie ab'],
+  ['endotherm','Reaktion braucht Energie'],
+  ['Bromwasser-Probe','Nachweis Mehrfachbindung: entfärbt sich'],
+  ['Orbital','Raum mit hoher Aufenthaltswahrscheinlichkeit der e⁻'],
+  ['Dissoziationsenergie','Energie, um eine Bindung zu spalten'],
+];
+const ionVoc = [
+  ['Nitrat','NO₃⁻ (mesomeriestabilisiert)'],
+  ['Carbonat','CO₃²⁻'],
+  ['Sulfat','SO₄²⁻'],
+  ['Hydroxid','OH⁻'],
+  ['Ammonium','NH₄⁺'],
+  ['Phosphat','PO₄³⁻'],
+  ['Alkane','CₙH₂ₙ₊₂ (-an)'],
+  ['Alkene','CₙH₂ₙ (-en, C=C)'],
+  ['Alkine','CₙH₂ₙ₋₂ (-in, C≡C)'],
+  ['Cycloalkane','Ringe, CₙH₂ₙ'],
+];
+
+function buildVoc(arr, containerId) {
+  const el = document.getElementById(containerId);
+  arr.forEach(([en, de]) => {
+    const div = document.createElement('div');
+    div.className = 'voc-item';
+    div.style.cursor = 'pointer';
+    div.innerHTML = `<div class="voc-en">${en}</div><div class="voc-de" style="display:none;color:#1A7A58;font-weight:500">${de}</div>`;
+    let shown = false;
+    div.onclick = () => {
+      shown = !shown;
+      div.querySelector('.voc-de').style.display = shown ? 'block' : 'none';
+      div.querySelector('.voc-en').style.opacity = shown ? '0.5' : '1';
+    };
+    el.appendChild(div);
+  });
+}
+buildVoc(basicVoc, 'voc-basic');
+buildVoc(ionVoc, 'voc-ions');
+
+// Quiz
+const questions = [
+  {type:'Lewis',q:'Wie viele Außenelektronen strebt ein Atom nach der Oktettregel an (außer H)?',opts:['2','6','8','10'],ans:2,exp:'Oktettregel: 8 Außenelektronen (Edelgaskonfiguration). Wasserstoff begnügt sich mit 2.'},
+  {type:'Lewis',q:'Ein Strich ZWISCHEN zwei Atomen bedeutet…',opts:['ein freies Elektronenpaar','ein bindendes Elektronenpaar','ein einzelnes Elektron','ein Proton'],ans:1,exp:'Strich zwischen Atomen = bindendes (gemeinsames) Elektronenpaar = eine Bindung.'},
+  {type:'Lewis',q:'Wie viele freie Elektronenpaare hat das O-Atom in H₂O?',opts:['0','1','2','3'],ans:2,exp:'O hat 2 Bindungen zu H und behält 2 freie Elektronenpaare → zusammen 8 Elektronen.'},
+  {type:'Lewis',q:'Wie viele freie Elektronenpaare hat N im Ammoniak NH₃?',opts:['0','1','2','3'],ans:1,exp:'N (5 Außen-e⁻) bildet 3 Bindungen zu H → 1 freies Elektronenpaar bleibt übrig.'},
+  {type:'Lewis',q:'Wie viele Bindungen geht Kohlenstoff in stabilen Molekülen ein?',opts:['2','3','4','5'],ans:2,exp:'C hat 4 Außenelektronen → immer 4 Bindungen. Daran die H-Zahl prüfen!'},
+  {type:'EPA',q:'Welche räumliche Form hat Methan CH₄?',opts:['linear','gewinkelt','trigonal-planar','tetraedrisch'],ans:3,exp:'4 Bindungspartner, keine freien Paare → tetraedrisch, 109,5°.'},
+  {type:'EPA',q:'Wie groß ist der Bindungswinkel in Wasser H₂O ungefähr?',opts:['180°','120°','104,5°','90°'],ans:2,exp:'2 Bindungen + 2 freie Paare → gewinkelt, ~104,5°. Freie Paare drücken den Winkel zusammen.'},
+  {type:'EPA',q:'Welche Form hat CO₂?',opts:['linear (180°)','gewinkelt','tetraedrisch','Pyramide'],ans:0,exp:'2 Bindungsbereiche, keine freien Paare am C → linear, 180°.'},
+  {type:'EPA',q:'Warum ist der Winkel in NH₃ (~107°) kleiner als in CH₄ (109,5°)?',opts:['N ist größer','das freie Elektronenpaar stößt stärker ab','H ist leichter','reiner Zufall'],ans:1,exp:'Das freie Elektronenpaar am N drückt die Bindungen enger zusammen → kleinerer Winkel.'},
+  {type:'EPA',q:'Zählen freie Elektronenpaare beim EPA-Modell mit?',opts:['Ja, sie zählen mit','Nein, nur Bindungen','Nur bei Metallen','Nur bei Doppelbindungen'],ans:0,exp:'Freie Paare zählen mit und beeinflussen Form und Winkel stark!'},
+  {type:'Mesomerie',q:'Welches Symbol steht zwischen mesomeren Grenzformeln?',opts:['→','⇌','↔','='],ans:2,exp:'Der Mesomerie-Pfeil ↔ (Doppelpfeil mit einer Spitze je Seite). NICHT der Gleichgewichtspfeil ⇌!'},
+  {type:'Mesomerie',q:'Welches Ion ist mesomeriestabilisiert?',opts:['Na⁺','Cl⁻','NO₃⁻','K⁺'],ans:2,exp:'Nitrat NO₃⁻: mehrere gleichwertige Grenzformeln, alle N–O-Bindungen gleich lang.'},
+  {type:'Mesomerie',q:'Was ergibt die Summe aller Formalladungen im Carbonat CO₃²⁻?',opts:['0','−1','−2','+2'],ans:2,exp:'Die Summe der Formalladungen entspricht der Gesamtladung des Ions: −2.'},
+  {type:'Mesomerie',q:'Was folgt aus der Mesomerie für die Bindungen im Nitrat?',opts:['alle gleich lang/stark','eine ist doppelt so lang','sie wechseln ständig','keine Bindung'],ans:0,exp:'Durch Delokalisierung sind alle N–O-Bindungen gleich lang und gleich stark.'},
+  {type:'KW',q:'Wie lautet die allgemeine Summenformel der Alkane?',opts:['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],ans:1,exp:'Alkane (gesättigt, nur Einfachbindungen): CₙH₂ₙ₊₂.'},
+  {type:'KW',q:'Wie heißt C₃H₈?',opts:['Ethan','Propan','Butan','Propen'],ans:1,exp:'3 C-Atome, nur Einfachbindungen → Propan (Stamm Prop + Endung -an).'},
+  {type:'KW',q:'Welche Verbindung ist UNGESÄTTIGT?',opts:['Methan','Ethan','Ethen','Propan'],ans:2,exp:'Ethen (C₂H₄) hat eine C=C-Doppelbindung → ungesättigt. Die anderen sind Alkane.'},
+  {type:'KW',q:'Was ist die funktionelle Gruppe der Alkene?',opts:['C≡C Dreifachbindung','C=C Doppelbindung','OH-Gruppe','C–C Einfachbindung'],ans:1,exp:'Alkene sind durch die C=C-Doppelbindung gekennzeichnet (Endung -en).'},
+  {type:'KW',q:'Welche Endung haben Alkine?',opts:['-an','-en','-in','-ol'],ans:2,exp:'Alkine (C≡C Dreifachbindung) haben die Endung -in.'},
+  {type:'KW',q:'Konstitutionsisomere haben…',opts:['gleiche Summenformel, andere Verknüpfung','andere Summenformel','immer eine Doppelbindung','gleiche Struktur'],ans:0,exp:'Gleiche Summenformel, aber die Atome sind anders miteinander verbunden.'},
+  {type:'KW',q:'Warum gibt es E/Z-Isomerie nur an der C=C-Bindung?',opts:['weil C=C nicht drehbar ist','weil C=C zu lang ist','weil H fehlt','gibt es gar nicht'],ans:0,exp:'Die Doppelbindung ist starr (nicht drehbar) → Reste sind fest auf einer Seite.'},
+  {type:'Nachweis',q:'Was passiert mit Bromwasser, wenn man ein Alken zugibt?',opts:['es bleibt braun','es entfärbt sich','es wird violett','es brennt'],ans:1,exp:'Brom addiert an die Doppelbindung → Bromwasser entfärbt sich. „Farbe weg = Doppelbindung da."'},
+  {type:'Nachweis',q:'Reagiert Hexan (Alkan) im Dunkeln mit Bromwasser?',opts:['ja, sofort','nein, keine Entfärbung','es explodiert','es wird grün'],ans:1,exp:'Alkane haben keine Mehrfachbindung → keine Addition, keine Entfärbung (ohne Licht).'},
+  {type:'Energie',q:'Vollständige Verbrennung eines Kohlenwasserstoffs liefert…',opts:['CO + Ruß','nur Wasser','CO₂ + H₂O','H₂ + O₂'],ans:2,exp:'Mit genug Sauerstoff entstehen Kohlenstoffdioxid (CO₂) und Wasser (H₂O).'},
+  {type:'Energie',q:'Bei unvollständiger Verbrennung (O₂-Mangel) entsteht u.a.…',opts:['nur CO₂','CO und Ruß (C)','O₃','H₂'],ans:1,exp:'Bei Sauerstoffmangel entstehen giftiges Kohlenstoffmonoxid (CO) und Ruß (C).'},
+  {type:'Modell',q:'Was beschreibt ein Orbital?',opts:['die exakte Elektronenbahn','einen Raum mit hoher Aufenthaltswahrscheinlichkeit der e⁻','den Atomkern','ein Proton'],ans:1,exp:'Ein Orbital ist ein Raum, in dem sich ein Elektron mit hoher Wahrscheinlichkeit aufhält.'},
+];
+
+let cur=0, correct=0, wrong=0, answered=false;
+
+function renderQ() {
+  if (cur >= questions.length) {
+    const pct = Math.round(correct / questions.length * 100);
+    const emoji = pct>=80?'🎉':pct>=60?'💪':'📚';
+    const msg = pct>=80?'Stark! Du bist bereit! 🌟':pct>=60?'Gut gemacht! Schau dir noch die Fehler an.':'Weiter üben — du schaffst das!';
+    document.getElementById('quiz-area').innerHTML = `
+      <div class="result-box">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-score">${correct} / ${questions.length}</div>
+        <div class="result-msg">${msg}<br><small style="font-size:11px">${pct}% richtig</small></div>
+        <button class="btn-restart" onclick="restartQuiz()">Nochmal versuchen ↺</button>
+      </div>`;
+    document.getElementById('q-fill').style.width = '100%';
+    return;
+  }
+  const q = questions[cur];
+  answered = false;
+  document.getElementById('q-counter').textContent = `Frage ${cur+1} / ${questions.length}`;
+  document.getElementById('q-score').textContent = `✓ ${correct}   ✗ ${wrong}`;
+  document.getElementById('q-fill').style.width = (cur / questions.length * 100) + '%';
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="q-card">
+      <div class="q-type">${q.type}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt" id="opt${i}" onclick="pick(${i})">${o}</button>`).join('')}</div>
+      <div id="fb"></div>
+      <button class="btn-next" id="btn-next" onclick="nextQ()" style="display:none">Nächste Frage →</button>
+    </div>`;
+}
+
+function pick(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[cur];
+  document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  if (i === q.ans) {
+    document.getElementById('opt'+i).classList.add('correct');
+    correct++;
+    document.getElementById('fb').innerHTML = `<div class="fb fb-ok">✓ Richtig! ${q.exp}</div>`;
+  } else {
+    document.getElementById('opt'+i).classList.add('wrong');
+    document.getElementById('opt'+q.ans).classList.add('show-ok');
+    wrong++;
+    document.getElementById('fb').innerHTML = `<div class="fb fb-err">✗ Leider falsch. ${q.exp}</div>`;
+  }
+  document.getElementById('q-score').textContent = `✓ ${correct}   ✗ ${wrong}`;
+  document.getElementById('btn-next').style.display = 'block';
+}
+
+function nextQ() { cur++; renderQ(); }
+function restartQuiz() { cur=0; correct=0; wrong=0; renderQ(); }
+renderQ();
+</script>
+</body>
+</html>
